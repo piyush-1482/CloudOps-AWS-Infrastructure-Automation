@@ -1,0 +1,32 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!terraform.tfvars.example
+crash.log
+override.tf
+override.tf.json
+
+# Ansible
+*.retry
+
+# SSH keys and secrets
+*.pem
+*.key
+.env
+.env.*
+
+# Python
+__pycache__/
+*.pyc
+
+# System
+.DS_Store
+*.tfplan
+
+# Terraform plans
+*.tfplan
+
+# Ansible inventory (contains server details)
+ansible/inventory.ini

@@ -1,0 +1,34 @@
+---
+- name: Configure CloudOps EC2 server
+  hosts: cloudops
+  become: yes
+
+  tasks:
+    - name: Install Nginx
+      ansible.builtin.dnf:
+        name: nginx
+        state: present
+
+    - name: Start and enable Nginx
+      ansible.builtin.systemd:
+        name: nginx
+        state: started
+        enabled: yes
+
+    - name: Deploy CloudOps welcome page
+      ansible.builtin.copy:
+        dest: /usr/share/nginx/html/index.html
+        content: |
+          <!DOCTYPE html>
+          <html>
+          <head>
+              <title>CloudOps Project</title>
+          </head>
+          <body>
+              <h1>Welcome to CloudOps!</h1>
+              <p>EC2 configured successfully using Terraform and Ansible.</p>
+          </body>
+          </html>
+        owner: root
+        group: root
+        mode: '0644'
